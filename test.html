@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration Test</title>
+</head>
+<body>
+    <h1>Configuration Test</h1>
+    <div id="config-status"></div>
+    <button onclick="testConfig()">Test Configuration</button>
+
+    <script src="config.js"></script>
+    <script>
+        function testConfig() {
+            const statusDiv = document.getElementById('config-status');
+            
+            console.log('window.API_CONFIG:', window.API_CONFIG);
+            console.log('All window properties:', Object.keys(window));
+            
+            if (window.API_CONFIG) {
+                statusDiv.innerHTML = `
+                    <h2>✅ Config Loaded Successfully!</h2>
+                    <p><strong>API Key:</strong> ${window.API_CONFIG.RAPID_API_KEY ? 'Present' : 'Missing'}</p>
+                    <p><strong>API Host:</strong> ${window.API_CONFIG.RAPID_API_HOST}</p>
+                    <p><strong>Endpoint:</strong> ${window.API_CONFIG.ENDPOINT}</p>
+                `;
+            } else {
+                // Test the fallback approach
+                const fallbackConfig = {
+                    RAPID_API_KEY: 'b310a361a8msh198e80a37958d75p16ffb9jsn81eb03cddb89',
+                    RAPID_API_HOST: 'serp-scraper-api.p.rapidapi.com',
+                    ENDPOINT: 'https://serp-scraper-api.p.rapidapi.com/queries'
+                };
+                
+                statusDiv.innerHTML = `
+                    <h2>ℹ️ Config.js not loaded, using fallback</h2>
+                    <p><strong>Fallback API Key:</strong> ${fallbackConfig.RAPID_API_KEY ? 'Present' : 'Missing'}</p>
+                    <p><strong>Fallback API Host:</strong> ${fallbackConfig.RAPID_API_HOST}</p>
+                    <p><strong>Fallback Endpoint:</strong> ${fallbackConfig.ENDPOINT}</p>
+                    <p style="color: orange;">The main app should still work with fallback configuration!</p>
+                `;
+            }
+        }
+
+        // Test on page load
+        window.onload = testConfig;
+    </script>
+</body>
+</html>

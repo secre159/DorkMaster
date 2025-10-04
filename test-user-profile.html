@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Modal Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { padding: 2rem; background: #1e1e2e; color: #f5f5f5; font-family: Arial, sans-serif; }
+        .test-section { background: #2a2a3e; padding: 1rem; margin: 1rem 0; border-radius: 6px; }
+        .test-btn { background: #4fc3f7; color: #1e1e2e; border: none; padding: 1rem 2rem; margin: 0.5rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .test-btn:hover { background: #29b6f6; }
+        #console-logs { background: #1a1a2e; padding: 1rem; font-family: monospace; font-size: 0.9rem; max-height: 400px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 User Profile Modal Test</h1>
+    
+    <div class="test-section">
+        <h3>Test User Profile Modal</h3>
+        <button class="test-btn" onclick="testUserProfile()">Test User Profile</button>
+        <button class="test-btn" onclick="testModalUtilsDirectly()">Test ModalUtils Directly</button>
+        <button class="test-btn" onclick="checkModalStatus()">Check Modal Status</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Console Output</h3>
+        <div id="console-logs">Logs will appear here...</div>
+    </div>
+
+    <script>
+        // Console capture
+        const originalLog = console.log;
+        const originalError = console.error;
+        const logContainer = document.getElementById('console-logs');
+        
+        function addLogToPage(type, message) {
+            const logDiv = document.createElement('div');
+            logDiv.style.color = type === 'error' ? '#ff6b6b' : '#4fc3f7';
+            logDiv.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logContainer.appendChild(logDiv);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLogToPage('log', args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLogToPage('error', args.join(' '));
+        };
+        
+        console.log('🚀 Test page loaded');
+    </script>
+    
+    <!-- Load scripts with cache busting -->
+    <script>
+        const timestamp = new Date().getTime();
+        const scripts = [
+            'js/modal-utils.js',
+            'js/user-manager.js',
+            'js/auth-manager.js'
+        ];
+        
+        scripts.forEach(src => {
+            const script = document.createElement('script');
+            script.src = src + '?v=' + timestamp;
+            document.head.appendChild(script);
+            console.log('📄 Loading:', script.src);
+        });
+    </script>
+    
+    <script>
+        // Wait for scripts to load then run tests
+        setTimeout(() => {
+            console.log('🔍 Checking loaded components...');
+            console.log('- ModalUtils class:', window.ModalUtils ? 'EXISTS' : 'MISSING');
+            console.log('- modalUtils instance:', window.modalUtils ? 'EXISTS' : 'MISSING');
+            console.log('- userManager:', window.userManager ? 'EXISTS' : 'MISSING');
+            console.log('- showInfo function:', typeof showInfo === 'function' ? `EXISTS (${showInfo.length} params)` : 'MISSING');
+        }, 2000);
+        
+        function testUserProfile() {
+            console.log('🧪 Testing User Profile...');
+            
+            if (window.userManager && typeof window.userManager.showUserProfile === 'function') {
+                console.log('✅ userManager.showUserProfile exists, calling...');
+                try {
+                    window.userManager.showUserProfile();
+                } catch (error) {
+                    console.error('❌ Error calling showUserProfile:', error);
+                }
+            } else {
+                console.error('❌ userManager.showUserProfile not available');
+            }
+        }
+        
+        function testModalUtilsDirectly() {
+            console.log('🧪 Testing ModalUtils directly...');
+            
+            if (window.modalUtils) {
+                console.log('✅ modalUtils exists, testing alert...');
+                window.modalUtils.alert('Direct ModalUtils test!', 'Test Modal');
+            } else if (window.ModalUtils) {
+                console.log('🔧 Creating new ModalUtils instance...');
+                const testModal = new ModalUtils();
+                testModal.alert('New ModalUtils instance test!', 'Test Modal');
+            } else {
+                console.error('❌ No ModalUtils available');
+            }
+        }
+        
+        function checkModalStatus() {
+            console.log('🔍 Modal Status Check:');
+            console.log('- ModalUtils class:', window.ModalUtils ? 'EXISTS' : 'MISSING');
+            console.log('- modalUtils instance:', window.modalUtils ? 'EXISTS' : 'MISSING');
+            console.log('- showInfo function:', typeof showInfo === 'function' ? `EXISTS (${showInfo.length} params)` : 'MISSING');
+            console.log('- Modal HTML exists:', document.getElementById('utility-modal') ? 'YES' : 'NO');
+            console.log('- userManager:', window.userManager ? 'EXISTS' : 'MISSING');
+        }
+    </script>
+</body>
+</html>

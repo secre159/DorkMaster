@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple DorkMaster Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-search"></i> DorkMaster - Simple Test</h1>
+            <p>Browser Fingerprint User System Test</p>
+        </header>
+
+        <!-- User Management Toolbar -->
+        <div id="user-toolbar"></div>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-form">
+                    <div class="input-group">
+                        <input type="text" id="dork-query" placeholder="Enter your search query..." class="search-input">
+                        <button id="search-btn" class="search-button">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results-section" class="results-section">
+                <div id="results-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Load only essential scripts -->
+    <script src="config.js"></script>
+    <script src="js/user-manager.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        console.log('🚀 Simple test page loaded');
+        console.log('User Manager:', window.userManager ? 'LOADED' : 'NOT LOADED');
+        console.log('DorkMaster:', window.dorkMaster ? 'LOADED' : 'NOT LOADED');
+        
+        // Wait a bit then check if user interface is created
+        setTimeout(() => {
+            const toolbar = document.getElementById('user-toolbar');
+            if (toolbar) {
+                console.log('User toolbar HTML:', toolbar.innerHTML.substring(0, 200) + '...');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

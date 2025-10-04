@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Config Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #1e1e2e;
+            color: #f5f5f5;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .config-item {
+            background: #2a2a3e;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #4fc3f7;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+        .success {
+            border-left-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 DorkMaster Configuration Test</h1>
+    
+    <div id="config-status">Loading...</div>
+    
+    <div class="config-item">
+        <h3>Expected Configuration:</h3>
+        <ul>
+            <li><strong>Host:</strong> serp-scraper-api.p.rapidapi.com</li>
+            <li><strong>Endpoint:</strong> https://serp-scraper-api.p.rapidapi.com/queries</li>
+            <li><strong>Method:</strong> POST</li>
+        </ul>
+    </div>
+
+    <script src="config.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🔍 Testing configuration...');
+            console.log('window.API_CONFIG:', window.API_CONFIG);
+            
+            const statusDiv = document.getElementById('config-status');
+            
+            if (!window.API_CONFIG) {
+                statusDiv.innerHTML = `
+                    <div class="config-item error">
+                        <h3>❌ Config Error</h3>
+                        <p>window.API_CONFIG is not defined!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const config = window.API_CONFIG;
+            const isCorrectAPI = config.RAPID_API_HOST === 'serp-scraper-api.p.rapidapi.com';
+            const isCorrectEndpoint = config.ENDPOINT === 'https://serp-scraper-api.p.rapidapi.com/queries';
+            
+            statusDiv.innerHTML = `
+                <div class="config-item ${isCorrectAPI && isCorrectEndpoint ? 'success' : 'error'}">
+                    <h3>📋 Current Configuration</h3>
+                    <ul>
+                        <li><strong>API Key:</strong> ${config.RAPID_API_KEY ? config.RAPID_API_KEY.substring(0, 15) + '...' : 'Missing'}</li>
+                        <li><strong>Host:</strong> ${config.RAPID_API_HOST} ${isCorrectAPI ? '✅' : '❌'}</li>
+                        <li><strong>Endpoint:</strong> ${config.ENDPOINT} ${isCorrectEndpoint ? '✅' : '❌'}</li>
+                    </ul>
+                </div>
+                
+                <div class="config-item">
+                    <h3>🔨 DorkMaster Instance</h3>
+                    <p>DorkMaster available: ${!!window.dorkMaster ? '✅' : '❌'}</p>
+                    ${window.dorkMaster ? `
+                        <ul>
+                            <li><strong>Instance Host:</strong> ${window.dorkMaster.apiConfig?.rapidApiHost || 'Not set'}</li>
+                            <li><strong>Instance Endpoint:</strong> ${window.dorkMaster.apiConfig?.endpoint || 'Not set'}</li>
+                        </ul>
+                    ` : ''}
+                </div>
+                
+                <div class="config-item">
+                    <h3>🧪 Quick Test</h3>
+                    <button onclick="testAPI()" style="background: #4fc3f7; color: #1e1e2e; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: bold;">Test API Configuration</button>
+                </div>
+            `;
+        });
+        
+        function testAPI() {
+            if (window.dorkMaster && typeof window.dorkMaster.debugApiTest === 'function') {
+                console.log('🧪 Running API test...');
+                window.dorkMaster.debugApiTest();
+            } else {
+                alert('DorkMaster debug function not available');
+            }
+        }
+    </script>
+</body>
+</html>

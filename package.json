@@ -1,0 +1,26 @@
+{
+  "name": "dorkmaster",
+  "version": "1.0.0",
+  "description": "DorkMaster - Advanced Search Tool for Ethical Security Research",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -l 3000",
+    "build": "echo 'Static site - no build step required'",
+    "dev": "serve -s . -l 3000"
+  },
+  "keywords": [
+    "dorking",
+    "security",
+    "research",
+    "search",
+    "ethical-hacking"
+  ],
+  "author": "Secre",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

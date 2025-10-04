@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DorkMaster - Enhanced Debug & Test Page</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .debug-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #1e1e2e;
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+        .debug-section {
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: #2a2a3e;
+            border-radius: 8px;
+            border-left: 4px solid #4fc3f7;
+        }
+        .debug-section h2 {
+            color: #4fc3f7;
+            margin-bottom: 1rem;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .test-item {
+            padding: 1rem;
+            background: #363650;
+            border-radius: 6px;
+            border: 1px solid #444;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        .status-success { background-color: #4caf50; }
+        .status-error { background-color: #f44336; }
+        .status-warning { background-color: #ff9800; }
+        .status-info { background-color: #2196f3; }
+        .test-btn {
+            background: #4fc3f7;
+            color: #1e1e2e;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.25rem;
+            font-weight: bold;
+        }
+        .test-btn:hover {
+            background: #29b6f6;
+        }
+        .log-output {
+            background: #1e1e1e;
+            border: 1px solid #444;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .toolbar-test {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .search-test {
+            margin-top: 1rem;
+        }
+        .search-test input {
+            flex: 1;
+            padding: 0.75rem;
+            background: #363650;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: #f5f5f5;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <header>
+            <h1><i class="fas fa-bug"></i> DorkMaster Enhanced Debug & Test Page</h1>
+            <p>Comprehensive testing suite for all DorkMaster functionality</p>
+        </header>
+
+        <!-- Script Loading Test -->
+        <div class="debug-section">
+            <h2><i class="fas fa-code"></i> Script Loading Test</h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <h3>Core Scripts</h3>
+                    <div id="config-status">
+                        <span class="status-indicator status-error"></span> config.js loading...
+                    </div>
+                    <div id="app-status">
+                        <span class="status-indicator status-error"></span> app.js loading...
+                    </div>
+                    <div id="advanced-status">
+                        <span class="status-indicator status-error"></span> advanced-features.js loading...
+                    </div>
+                </div>
+                <div class="test-item">
+                    <h3>Class Instances</h3>
+                    <div id="dorkmaster-instance">
+                        <span class="status-indicator status-error"></span> DorkMaster instance
+                    </div>
+                    <div id="advanced-instance">
+                        <span class="status-indicator status-error"></span> AdvancedFeatures instance
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Element Existence Test -->
+        <div class="debug-section">
+            <h2><i class="fas fa-search"></i> Element Existence Test</h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <h3>Toolbar Buttons</h3>
+                    <div id="toolbar-elements"></div>
+                </div>
+                <div class="test-item">
+                    <h3>Search Elements</h3>
+                    <div id="search-elements"></div>
+                </div>
+                <div class="test-item">
+                    <h3>Feature Panels</h3>
+                    <div id="panel-elements"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toolbar Function Test -->
+        <div class="debug-section">
+            <h2><i class="fas fa-tools"></i> Toolbar Function Test</h2>
+            <div class="toolbar-test">
+                <button class="test-btn" onclick="testToolbarFunction('showDorkBuilder')">
+                    <i class="fas fa-tools"></i> Test Dork Builder
+                </button>
+                <button class="test-btn" onclick="testToolbarFunction('showBatchSearch')">
+                    <i class="fas fa-list-ul"></i> Test Batch Search
+                </button>
+                <button class="test-btn" onclick="testToolbarFunction('showSearchHistory')">
+                    <i class="fas fa-history"></i> Test Search History
+                </button>
+                <button class="test-btn" onclick="testToolbarFunction('showAnalytics')">
+                    <i class="fas fa-chart-bar"></i> Test Analytics
+                </button>
+                <button class="test-btn" onclick="testToolbarFunction('showApiSettings')">
+                    <i class="fas fa-key"></i> Test API Settings
+                </button>
+                <button class="test-btn" onclick="testToolbarFunction('toggleDarkMode')">
+                    <i class="fas fa-moon"></i> Test Dark Mode
+                </button>
+            </div>
+            <div class="log-output" id="toolbar-test-log"></div>
+        </div>
+
+        <!-- Template Button Test -->
+        <div class="debug-section">
+            <h2><i class="fas fa-bookmark"></i> Template Button Test</h2>
+            <div class="test-item">
+                <h3>Dork Templates</h3>
+                <p>Test template buttons from different categories:</p>
+                <button class="test-btn" onclick="testTemplateButton('site:pastebin.com password')">
+                    Test Common Template
+                </button>
+                <button class="test-btn" onclick="testTemplateButton('filetype:pdf confidential')">
+                    Test Files Template
+                </button>
+                <button class="test-btn" onclick="testTemplateButton('intitle:\"phpMyAdmin\"')">
+                    Test Database Template
+                </button>
+                <div class="log-output" id="template-test-log"></div>
+            </div>
+        </div>
+
+        <!-- Search Functionality Test -->
+        <div class="debug-section">
+            <h2><i class="fas fa-search"></i> Search Functionality Test</h2>
+            <div class="search-test">
+                <h3>Test Search</h3>
+                <div style="display: flex; margin-bottom: 1rem;">
+                    <input type="text" id="test-search-input" placeholder="Enter test search query" value="test query">
+                    <button class="test-btn" onclick="testSearch()">
+                        <i class="fas fa-search"></i> Test Search
+                    </button>
+                </div>
+                <button class="test-btn" onclick="testApiConnection()">
+                    <i class="fas fa-plug"></i> Test API Connection
+                </button>
+                <div class="log-output" id="search-test-log"></div>
+            </div>
+        </div>
+
+        <!-- Export & Save Test -->
+        <div class="debug-section">
+            <h2><i class="fas fa-download"></i> Export & Save Test</h2>
+            <div class="toolbar-test">
+                <button class="test-btn" onclick="testExport('json')">
+                    <i class="fas fa-code"></i> Test JSON Export
+                </button>
+                <button class="test-btn" onclick="testExport('csv')">
+                    <i class="fas fa-table"></i> Test CSV Export
+                </button>
+                <button class="test-btn" onclick="testSaveSearch()">
+                    <i class="fas fa-save"></i> Test Save Search
+                </button>
+            </div>
+            <div class="log-output" id="export-test-log"></div>
+        </div>
+
+        <!-- Live Console Log -->
+        <div class="debug-section">
+            <h2><i class="fas fa-terminal"></i> Live Console Log</h2>
+            <button class="test-btn" onclick="clearConsoleLog()">
+                <i class="fas fa-trash"></i> Clear Log
+            </button>
+            <div class="log-output" id="console-log"></div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="debug-section">
+            <h2><i class="fas fa-external-link-alt"></i> Quick Navigation</h2>
+            <div class="toolbar-test">
+                <button class="test-btn" onclick="window.open('index.html', '_blank')">
+                    <i class="fas fa-home"></i> Open Main Site
+                </button>
+                <button class="test-btn" onclick="window.open('debug.html', '_blank')">
+                    <i class="fas fa-bug"></i> Open Simple Debug
+                </button>
+                <button class="test-btn" onclick="location.reload()">
+                    <i class="fas fa-sync"></i> Refresh Page
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="config.js"></script>
+    <script src="js/modal-utils.js"></script>
+    <script src="js/user-manager.js"></script>
+    <script src="js/auth-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+
+    <script>
+        // Enhanced debug functionality
+        let consoleLog = [];
+
+        // Override console methods to capture logs
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        const originalError = console.error;
+
+        function addToConsoleLog(type, ...args) {
+            const timestamp = new Date().toLocaleTimeString();
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            consoleLog.push({
+                timestamp,
+                type,
+                message
+            });
+            
+            updateConsoleDisplay();
+        }
+
+        console.log = (...args) => {
+            originalLog(...args);
+            addToConsoleLog('log', ...args);
+        };
+
+        console.warn = (...args) => {
+            originalWarn(...args);
+            addToConsoleLog('warn', ...args);
+        };
+
+        console.error = (...args) => {
+            originalError(...args);
+            addToConsoleLog('error', ...args);
+        };
+
+        function updateConsoleDisplay() {
+            const display = document.getElementById('console-log');
+            if (display) {
+                display.innerHTML = consoleLog
+                    .slice(-20) // Show last 20 logs
+                    .map(log => `
+                        <div style="margin-bottom: 0.5rem; color: ${
+                            log.type === 'error' ? '#f44336' : 
+                            log.type === 'warn' ? '#ff9800' : '#4caf50'
+                        }">
+                            [${log.timestamp}] ${log.type.toUpperCase()}: ${log.message}
+                        </div>
+                    `).join('');
+                display.scrollTop = display.scrollHeight;
+            }
+        }
+
+        function clearConsoleLog() {
+            consoleLog = [];
+            updateConsoleDisplay();
+        }
+
+        // Status update functions
+        function updateStatus(elementId, success, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                const indicator = element.querySelector('.status-indicator');
+                const textNode = element.childNodes[element.childNodes.length - 1];
+                
+                if (indicator) {
+                    indicator.className = `status-indicator ${success ? 'status-success' : 'status-error'}`;
+                }
+                
+                if (textNode) {
+                    textNode.textContent = ' ' + message;
+                }
+            }
+        }
+
+        // Test functions
+        function testToolbarFunction(functionName) {
+            const log = document.getElementById('toolbar-test-log');
+            try {
+                if (window.advancedFeatures && typeof window.advancedFeatures[functionName] === 'function') {
+                    window.advancedFeatures[functionName]();
+                    log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ ${functionName} executed successfully</div>`;
+                } else {
+                    log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ ${functionName} not available or not a function</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (error) {
+                log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Error executing ${functionName}: ${error.message}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+        }
+
+        function testTemplateButton(query) {
+            const log = document.getElementById('template-test-log');
+            try {
+                const searchInput = document.getElementById('dork-query');
+                if (searchInput) {
+                    searchInput.value = query;
+                    log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ Template query set: ${query}</div>`;
+                } else {
+                    log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Search input not found</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (error) {
+                log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Error setting template: ${error.message}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+        }
+
+        function testSearch() {
+            const log = document.getElementById('search-test-log');
+            const testInput = document.getElementById('test-search-input');
+            const query = testInput.value.trim();
+            
+            if (!query) {
+                log.innerHTML += `<div style="color: #ff9800;">[${new Date().toLocaleTimeString()}] ⚠️ No search query entered</div>`;
+                return;
+            }
+            
+            try {
+                if (window.dorkMaster) {
+                    const searchInput = document.getElementById('dork-query');
+                    if (searchInput) {
+                        searchInput.value = query;
+                        window.dorkMaster.performSearch();
+                        log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ Search initiated: ${query}</div>`;
+                    } else {
+                        log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Search input element not found</div>`;
+                    }
+                } else {
+                    log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ DorkMaster not available</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (error) {
+                log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Search error: ${error.message}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+        }
+
+        function testApiConnection() {
+            const log = document.getElementById('search-test-log');
+            try {
+                if (window.dorkMaster && typeof window.dorkMaster.debugApiTest === 'function') {
+                    window.dorkMaster.debugApiTest();
+                    log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ Debug API test initiated</div>`;
+                } else if (window.advancedFeatures && typeof window.advancedFeatures.testApiConnection === 'function') {
+                    window.advancedFeatures.testApiConnection();
+                    log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ API connection test initiated</div>`;
+                } else {
+                    log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ API connection test not available</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (error) {
+                log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ API test error: ${error.message}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+        }
+
+        function testExport(format) {
+            const log = document.getElementById('export-test-log');
+            try {
+                if (window.exportResults) {
+                    window.exportResults(format);
+                    log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ Export function called for format: ${format}</div>`;
+                } else {
+                    log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Export function not available</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (error) {
+                log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Export error: ${error.message}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+        }
+
+        function testSaveSearch() {
+            const log = document.getElementById('export-test-log');
+            try {
+                if (window.saveSearch) {
+                    window.saveSearch();
+                    log.innerHTML += `<div style="color: #4caf50;">[${new Date().toLocaleTimeString()}] ✅ Save search function called</div>`;
+                } else {
+                    log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Save search function not available</div>`;
+                }
+                log.scrollTop = log.scrollHeight;
+            } catch (error) {
+                log.innerHTML += `<div style="color: #f44336;">[${new Date().toLocaleTimeString()}] ❌ Save search error: ${error.message}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }
+        }
+
+        // Initialize tests
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Enhanced debug page loaded');
+            
+            // Test script loading
+            setTimeout(checkScriptLoading, 500);
+            setTimeout(checkElements, 1000);
+            setTimeout(checkInstances, 1500);
+        });
+
+        function checkScriptLoading() {
+            updateStatus('config-status', !!window.API_CONFIG, window.API_CONFIG ? 'config.js loaded successfully' : 'config.js not loaded or no API_CONFIG');
+            updateStatus('app-status', !!window.dorkMaster, window.dorkMaster ? 'app.js loaded and DorkMaster created' : 'app.js not loaded or DorkMaster not created');
+            updateStatus('advanced-status', !!window.advancedFeatures, window.advancedFeatures ? 'advanced-features.js loaded and initialized' : 'advanced-features.js not loaded or not initialized');
+        }
+
+        function checkInstances() {
+            updateStatus('dorkmaster-instance', !!window.dorkMaster, window.dorkMaster ? 'DorkMaster instance available' : 'DorkMaster instance not available');
+            updateStatus('advanced-instance', !!window.advancedFeatures, window.advancedFeatures ? 'AdvancedFeatures instance available' : 'AdvancedFeatures instance not available');
+        }
+
+        function checkElements() {
+            // Check toolbar elements
+            const toolbarElements = ['show-dork-builder', 'show-batch-search', 'show-search-history', 'show-analytics', 'show-api-settings', 'toggle-dark-mode'];
+            const toolbarContainer = document.getElementById('toolbar-elements');
+            toolbarContainer.innerHTML = toolbarElements.map(id => {
+                const exists = !!document.getElementById(id);
+                return `<div><span class="status-indicator ${exists ? 'status-success' : 'status-error'}"></span> ${id}</div>`;
+            }).join('');
+
+            // Check search elements
+            const searchElements = ['dork-query', 'search-btn', 'results-section', 'loading'];
+            const searchContainer = document.getElementById('search-elements');
+            searchContainer.innerHTML = searchElements.map(id => {
+                const exists = !!document.getElementById(id);
+                return `<div><span class="status-indicator ${exists ? 'status-success' : 'status-error'}"></span> ${id}</div>`;
+            }).join('');
+
+            // Check panel elements
+            const panelElements = ['dork-builder-section', 'batch-search-section', 'search-history-section', 'analytics-section'];
+            const panelContainer = document.getElementById('panel-elements');
+            panelContainer.innerHTML = panelElements.map(id => {
+                const exists = !!document.getElementById(id);
+                return `<div><span class="status-indicator ${exists ? 'status-success' : 'status-error'}"></span> ${id}</div>`;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DorkMaster - Modal Test Page</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #1e1e2e;
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #2a2a3e;
+            border-radius: 8px;
+            border-left: 4px solid #4fc3f7;
+        }
+        .test-section h2 {
+            color: #4fc3f7;
+            margin-bottom: 1rem;
+        }
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .test-btn {
+            background: #4fc3f7;
+            color: #1e1e2e;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .test-btn:hover {
+            background: #29b6f6;
+            transform: translateY(-2px);
+        }
+        .test-btn.success { background: #4caf50; }
+        .test-btn.warning { background: #ff9800; }
+        .test-btn.error { background: #f44336; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <header>
+            <h1><i class="fas fa-vial"></i> DorkMaster Modal Test Page</h1>
+            <p>Test all modal dialogs replacing original alerts</p>
+        </header>
+
+        <!-- Basic Modal Types Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-comment"></i> Basic Modal Types</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testAlert()">
+                    <i class="fas fa-info-circle"></i> Test Alert
+                </button>
+                <button class="test-btn success" onclick="testSuccess()">
+                    <i class="fas fa-check-circle"></i> Test Success
+                </button>
+                <button class="test-btn warning" onclick="testWarning()">
+                    <i class="fas fa-exclamation-triangle"></i> Test Warning
+                </button>
+                <button class="test-btn error" onclick="testError()">
+                    <i class="fas fa-exclamation-circle"></i> Test Error
+                </button>
+            </div>
+        </div>
+
+        <!-- Interactive Modal Types Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-question-circle"></i> Interactive Modals</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testConfirm()">
+                    <i class="fas fa-question"></i> Test Confirm
+                </button>
+                <button class="test-btn" onclick="testPrompt()">
+                    <i class="fas fa-edit"></i> Test Prompt
+                </button>
+            </div>
+        </div>
+
+        <!-- DorkMaster Feature Tests -->
+        <div class="test-section">
+            <h2><i class="fas fa-tools"></i> DorkMaster Feature Tests</h2>
+            <p>Test modals from actual DorkMaster features:</p>
+            <div class="test-buttons">
+                <button class="test-btn warning" onclick="testExportNotReady()">
+                    <i class="fas fa-download"></i> Export Not Ready
+                </button>
+                <button class="test-btn warning" onclick="testSaveNotReady()">
+                    <i class="fas fa-save"></i> Save Not Ready
+                </button>
+                <button class="test-btn warning" onclick="testNoQuery()">
+                    <i class="fas fa-search"></i> No Query
+                </button>
+                <button class="test-btn warning" onclick="testNoDorkBuilt()">
+                    <i class="fas fa-tools"></i> No Dork Built
+                </button>
+            </div>
+        </div>
+
+        <!-- Advanced Feature Tests -->
+        <div class="test-section">
+            <h2><i class="fas fa-cogs"></i> Advanced Feature Tests</h2>
+            <div class="test-buttons">
+                <button class="test-btn success" onclick="testApiSuccess()">
+                    <i class="fas fa-plug"></i> API Connection Success
+                </button>
+                <button class="test-btn error" onclick="testApiError()">
+                    <i class="fas fa-plug"></i> API Connection Failed
+                </button>
+                <button class="test-btn success" onclick="testDorkSaved()">
+                    <i class="fas fa-bookmark"></i> Dork Saved
+                </button>
+                <button class="test-btn warning" onclick="testMissingInfo()">
+                    <i class="fas fa-info"></i> Missing Information
+                </button>
+            </div>
+        </div>
+
+        <!-- Export Feature Tests -->
+        <div class="test-section">
+            <h2><i class="fas fa-file-export"></i> Export Feature Tests</h2>
+            <div class="test-buttons">
+                <button class="test-btn warning" onclick="testNoResults()">
+                    <i class="fas fa-list"></i> No Results to Export
+                </button>
+                <button class="test-btn warning" onclick="testPdfNotAvailable()">
+                    <i class="fas fa-file-pdf"></i> PDF Not Available
+                </button>
+                <button class="test-btn error" onclick="testUnsupportedFormat()">
+                    <i class="fas fa-file"></i> Unsupported Format
+                </button>
+                <button class="test-btn warning" onclick="testAlreadySaved()">
+                    <i class="fas fa-copy"></i> Already Saved
+                </button>
+            </div>
+        </div>
+
+        <!-- Mass Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-rocket"></i> Mass Test</h2>
+            <p>Test multiple modals in sequence:</p>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testAllModals()">
+                    <i class="fas fa-play"></i> Test All Modals
+                </button>
+                <button class="test-btn" onclick="testOriginalAlerts()">
+                    <i class="fas fa-bell"></i> Test Original Alerts
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="test-section">
+            <h2><i class="fas fa-external-link-alt"></i> Navigation</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="window.open('index.html', '_blank')">
+                    <i class="fas fa-home"></i> Open Main Site
+                </button>
+                <button class="test-btn" onclick="window.open('debug-enhanced.html', '_blank')">
+                    <i class="fas fa-bug"></i> Open Debug Page
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="config.js"></script>
+    <script src="js/modal-utils.js"></script>
+    <script src="js/user-manager.js"></script>
+    <script src="js/auth-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+
+    <script>
+        // Basic modal type tests
+        function testAlert() {
+            alert('This is a test alert message using the new modal system!');
+        }
+
+        function testSuccess() {
+            showSuccess('Operation completed successfully!', 'Success');
+        }
+
+        function testWarning() {
+            showWarning('This is a warning message about something important.', 'Warning');
+        }
+
+        function testError() {
+            showError('An error occurred during the operation.', 'Error');
+        }
+
+        // Interactive modal tests
+        async function testConfirm() {
+            const result = await confirm('Do you want to continue with this operation?');
+            showInfo(`You clicked: ${result ? 'Yes' : 'No'}`, 'Confirm Result');
+        }
+
+        async function testPrompt() {
+            const result = await prompt('Please enter your name:', 'Anonymous');
+            if (result !== null) {
+                showInfo(`Hello, ${result || 'Anonymous'}!`, 'Prompt Result');
+            } else {
+                showInfo('Prompt was cancelled.', 'Prompt Result');
+            }
+        }
+
+        // DorkMaster feature tests (matching actual app messages)
+        function testExportNotReady() {
+            showWarning('Export feature will be available once advanced features are loaded. Format requested: JSON', 'Export Not Ready');
+        }
+
+        function testSaveNotReady() {
+            showWarning('Save search feature will be available once advanced features are loaded.', 'Save Not Ready');
+        }
+
+        function testNoQuery() {
+            showWarning('No search query to save.', 'No Query');
+        }
+
+        function testNoDorkBuilt() {
+            showWarning('Please build a dork first.', 'No Dork Built');
+        }
+
+        // Advanced feature tests
+        function testApiSuccess() {
+            showSuccess('API connection successful!', 'Connection Test');
+        }
+
+        function testApiError() {
+            showError('API connection failed: Network timeout', 'Connection Failed');
+        }
+
+        function testDorkSaved() {
+            showSuccess('Dork saved successfully!', 'Dork Saved');
+        }
+
+        function testMissingInfo() {
+            showWarning('Please enter both name and query for the dork.', 'Missing Information');
+        }
+
+        // Export feature tests
+        function testNoResults() {
+            showWarning('No search results available to export.', 'No Results');
+        }
+
+        function testPdfNotAvailable() {
+            showWarning('PDF export functionality requires a library like jsPDF. For now, try JSON or CSV export.', 'PDF Export Not Available');
+        }
+
+        function testUnsupportedFormat() {
+            showError('Unsupported export format: xyz', 'Unsupported Format');
+        }
+
+        function testAlreadySaved() {
+            showWarning('This search query is already saved!', 'Already Saved');
+        }
+
+        // Mass tests
+        async function testAllModals() {
+            const modals = [
+                () => showInfo('Testing modal 1 of 6...', 'Progress'),
+                () => showSuccess('Testing modal 2 of 6...', 'Progress'),
+                () => showWarning('Testing modal 3 of 6...', 'Progress'),
+                () => showError('Testing modal 4 of 6...', 'Progress'),
+                () => confirm('Testing modal 5 of 6... Continue?'),
+                () => prompt('Testing modal 6 of 6... Enter anything:')
+            ];
+
+            for (let i = 0; i < modals.length; i++) {
+                await modals[i]();
+                await new Promise(resolve => setTimeout(resolve, 500)); // Small delay between modals
+            }
+
+            showSuccess('All modal tests completed!', 'Test Complete');
+        }
+
+        function testOriginalAlerts() {
+            // Test original alert functions to ensure fallback works
+            if (window.originalAlert) {
+                window.originalAlert('This is a fallback alert (original browser alert)');
+            } else {
+                showError('Original alert function not found - modal replacement is working correctly!', 'Fallback Test');
+            }
+        }
+
+        // Initialize test page
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🧪 Modal test page loaded');
+            console.log('Modal utilities available:', !!window.modalUtils);
+            console.log('Show functions available:', {
+                showSuccess: !!window.showSuccess,
+                showError: !!window.showError,
+                showWarning: !!window.showWarning,
+                showInfo: !!window.showInfo,
+                showConfirm: !!window.showConfirm,
+                showPrompt: !!window.showPrompt
+            });
+
+            // Auto test basic functionality
+            setTimeout(() => {
+                showInfo('Modal test page loaded successfully! You can now test all modal types.', 'Welcome');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

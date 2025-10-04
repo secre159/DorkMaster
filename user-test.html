@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DorkMaster - User Management Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #1e1e2e;
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #2a2a3e;
+            border-radius: 8px;
+            border-left: 4px solid #4fc3f7;
+        }
+        .test-section h2 {
+            color: #4fc3f7;
+            margin-bottom: 1rem;
+        }
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .test-btn {
+            background: #4fc3f7;
+            color: #1e1e2e;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .test-btn:hover {
+            background: #29b6f6;
+            transform: translateY(-2px);
+        }
+        .info-panel {
+            background: #333;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .info-panel h3 {
+            color: #4fc3f7;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <header>
+            <h1><i class="fas fa-users"></i> DorkMaster User Management Test</h1>
+            <p>Test multi-user functionality and data isolation</p>
+        </header>
+
+        <!-- Current User Info -->
+        <div class="test-section">
+            <h2><i class="fas fa-user-circle"></i> Current User Info</h2>
+            <div id="current-user-info" class="info-panel">
+                <h3>Loading user information...</h3>
+            </div>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="refreshUserInfo()">
+                    <i class="fas fa-refresh"></i> Refresh Info
+                </button>
+                <button class="test-btn" onclick="showUserProfile()">
+                    <i class="fas fa-id-card"></i> Show Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- User Management Actions -->
+        <div class="test-section">
+            <h2><i class="fas fa-users-cog"></i> User Management</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="showUserSwitcher()">
+                    <i class="fas fa-exchange-alt"></i> Switch User
+                </button>
+                <button class="test-btn" onclick="createTestUser()">
+                    <i class="fas fa-user-plus"></i> Create Test User
+                </button>
+                <button class="test-btn" onclick="showAllUsers()">
+                    <i class="fas fa-list"></i> Show All Users
+                </button>
+                <button class="test-btn" onclick="exportCurrentUserData()">
+                    <i class="fas fa-download"></i> Export User Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Isolation Tests -->
+        <div class="test-section">
+            <h2><i class="fas fa-database"></i> Data Isolation Tests</h2>
+            <p>Test that user data is properly isolated:</p>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testSearchHistory()">
+                    <i class="fas fa-history"></i> Test Search History
+                </button>
+                <button class="test-btn" onclick="testCustomDorks()">
+                    <i class="fas fa-bookmark"></i> Test Custom Dorks
+                </button>
+                <button class="test-btn" onclick="testSettings()">
+                    <i class="fas fa-cog"></i> Test Settings
+                </button>
+                <button class="test-btn" onclick="testApiConfig()">
+                    <i class="fas fa-key"></i> Test API Config
+                </button>
+            </div>
+        </div>
+
+        <!-- Migration Tests -->
+        <div class="test-section">
+            <h2><i class="fas fa-exchange-alt"></i> Migration Tests</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="testLegacyMigration()">
+                    <i class="fas fa-database"></i> Test Legacy Migration
+                </button>
+                <button class="test-btn" onclick="resetMigrationFlag()">
+                    <i class="fas fa-undo"></i> Reset Migration Flag
+                </button>
+                <button class="test-btn" onclick="showLocalStorageKeys()">
+                    <i class="fas fa-list"></i> Show Storage Keys
+                </button>
+                <button class="test-btn" onclick="showQuickStats()">
+                    <i class="fas fa-chart-line"></i> Show Quick Stats
+                </button>
+            </div>
+        </div>
+
+        <!-- Test Results -->
+        <div class="test-section">
+            <h2><i class="fas fa-clipboard-check"></i> Test Results</h2>
+            <div id="test-results" class="info-panel">
+                <h3>Test results will appear here...</h3>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="test-section">
+            <h2><i class="fas fa-external-link-alt"></i> Navigation</h2>
+            <div class="test-buttons">
+                <button class="test-btn" onclick="window.open('index.html', '_blank')">
+                    <i class="fas fa-home"></i> Open Main Site
+                </button>
+                <button class="test-btn" onclick="window.open('modal-test.html', '_blank')">
+                    <i class="fas fa-vial"></i> Modal Tests
+                </button>
+                <button class="test-btn" onclick="window.open('dark-mode-test.html', '_blank')">
+                    <i class="fas fa-moon"></i> Dark Mode Test
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="config.js"></script>
+    <script src="js/modal-utils.js"></script>
+    <script src="js/user-manager.js"></script>
+    <script src="js/auth-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+
+    <script>
+        let testCounter = 0;
+
+        function logTest(message, success = true) {
+            testCounter++;
+            const resultsDiv = document.getElementById('test-results');
+            const timestamp = new Date().toLocaleTimeString();
+            const status = success ? '✅' : '❌';
+            const entry = `[${timestamp}] Test ${testCounter}: ${status} ${message}`;
+            
+            if (resultsDiv.innerHTML.includes('Test results will appear here')) {
+                resultsDiv.innerHTML = `<h3>Test Results:</h3><div id="test-log"></div>`;
+            }
+            
+            const logDiv = document.getElementById('test-log');
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = entry;
+            logEntry.style.marginBottom = '0.5rem';
+            logEntry.style.color = success ? '#4caf50' : '#f44336';
+            logDiv.appendChild(logEntry);
+            
+            // Auto-scroll to latest entry
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function refreshUserInfo() {
+            if (!window.userManager) {
+                logTest('UserManager not available', false);
+                return;
+            }
+
+            const userData = window.userManager.getCurrentUserData();
+            const infoDiv = document.getElementById('current-user-info');
+            
+            if (userData) {
+                infoDiv.innerHTML = `
+                    <h3>Current User: ${userData.username}</h3>
+                    <p><strong>Display Name:</strong> ${userData.displayName}</p>
+                    <p><strong>Created:</strong> ${new Date(userData.createdAt).toLocaleString()}</p>
+                    <p><strong>Last Active:</strong> ${new Date(userData.lastActive).toLocaleString()}</p>
+                    <p><strong>Search History:</strong> ${userData.searchHistory.length} entries</p>
+                    <p><strong>Custom Dorks:</strong> ${userData.customDorks.length} saved</p>
+                    <p><strong>Total Searches:</strong> ${userData.analytics.totalSearches}</p>
+                    <p><strong>Settings:</strong> Dark Mode: ${userData.settings.darkMode ? 'On' : 'Off'}</p>
+                `;
+                logTest(`Loaded info for user: ${userData.username}`);
+            } else {
+                infoDiv.innerHTML = '<h3>Error: No user data available</h3>';
+                logTest('Failed to load user info', false);
+            }
+        }
+
+        function showUserProfile() {
+            if (window.userManager) {
+                window.userManager.showUserProfile();
+                logTest('Opened user profile dialog');
+            } else {
+                logTest('UserManager not available', false);
+            }
+        }
+
+        function showUserSwitcher() {
+            if (window.userManager) {
+                window.userManager.showUserSwitcher();
+                logTest('Opened user switcher dialog');
+            } else {
+                logTest('UserManager not available', false);
+            }
+        }
+
+        async function createTestUser() {
+            if (!window.userManager) {
+                logTest('UserManager not available', false);
+                return;
+            }
+
+            const testUsername = 'test_user_' + Date.now().toString().substr(-6);
+            const testDisplayName = 'Test User ' + testUsername.substr(-6);
+            
+            try {
+                const newUser = window.userManager.createUser(testUsername, testDisplayName);
+                logTest(`Created test user: ${newUser}`);
+                refreshUserInfo();
+            } catch (error) {
+                logTest(`Failed to create test user: ${error.message}`, false);
+            }
+        }
+
+        function showAllUsers() {
+            if (!window.userManager) {
+                logTest('UserManager not available', false);
+                return;
+            }
+
+            const users = window.userManager.getAllUsers();
+            let message = `Found ${users.length} users:\n`;
+            users.forEach(user => {
+                message += `• ${user.displayName} (${user.username}) ${user.isActive ? '[ACTIVE]' : ''}\n`;
+            });
+            
+            showInfo(message, 'All Users');
+            logTest(`Listed ${users.length} users`);
+        }
+
+        function exportCurrentUserData() {
+            if (window.userManager) {
+                window.userManager.exportCurrentUser();
+                logTest('Exported current user data');
+            } else {
+                logTest('UserManager not available', false);
+            }
+        }
+
+        function testSearchHistory() {
+            if (!window.userManager || !window.advancedFeatures) {
+                logTest('Required components not available', false);
+                return;
+            }
+
+            // Add a test search to history
+            const testQuery = 'test search ' + Date.now();
+            window.advancedFeatures.addToHistory(testQuery, [], new Date());
+            
+            const userData = window.userManager.getCurrentUserData();
+            const historyLength = userData.searchHistory.length;
+            
+            logTest(`Added test search. History length: ${historyLength}`);
+        }
+
+        function testCustomDorks() {
+            if (!window.userManager || !window.advancedFeatures) {
+                logTest('Required components not available', false);
+                return;
+            }
+
+            // Add a test custom dork
+            const testDork = {
+                name: 'Test Dork ' + Date.now(),
+                query: 'site:example.com test',
+                risk: 'low',
+                description: 'Test custom dork'
+            };
+            
+            window.advancedFeatures.addCustomDork(testDork);
+            
+            const userData = window.userManager.getCurrentUserData();
+            const dorksLength = userData.customDorks.length;
+            
+            logTest(`Added test dork. Custom dorks count: ${dorksLength}`);
+        }
+
+        function testSettings() {
+            if (!window.userManager || !window.advancedFeatures) {
+                logTest('Required components not available', false);
+                return;
+            }
+
+            // Toggle a setting
+            const currentDarkMode = window.advancedFeatures.settings.darkMode;
+            window.advancedFeatures.settings.darkMode = !currentDarkMode;
+            window.advancedFeatures.saveToStorage();
+            
+            logTest(`Toggled dark mode setting: ${currentDarkMode} → ${!currentDarkMode}`);
+        }
+
+        function testApiConfig() {
+            if (!window.userManager || !window.dorkMaster) {
+                logTest('Required components not available', false);
+                return;
+            }
+
+            const apiConfig = window.dorkMaster.apiConfig;
+            logTest(`API Config - Host: ${apiConfig.rapidApiHost}, Key: ${apiConfig.rapidApiKey ? 'Present' : 'Missing'}`);
+        }
+
+        function testLegacyMigration() {
+            if (!window.userManager) {
+                logTest('UserManager not available', false);
+                return;
+            }
+
+            // Create fake legacy data
+            const legacyData = {
+                testData: 'This is test legacy data',
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('dorkmaster_test_legacy', JSON.stringify(legacyData));
+            
+            // Test migration
+            window.userManager.migrateExistingData();
+            
+            logTest('Triggered legacy data migration test');
+        }
+
+        function resetMigrationFlag() {
+            localStorage.removeItem('dorkmaster_migration_completed');
+            logTest('Reset migration flag - next reload will trigger migration check');
+        }
+
+        function showLocalStorageKeys() {
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('dorkmaster')) {
+                    keys.push(key);
+                }
+            }
+            
+            let message = `Found ${keys.length} DorkMaster localStorage keys:\n`;
+            keys.forEach(key => {
+                message += `• ${key}\n`;
+            });
+            
+            showInfo(message, 'LocalStorage Keys');
+            logTest(`Found ${keys.length} storage keys`);
+        }
+        
+        function showQuickStats() {
+            if (!window.userManager) {
+                logTest('UserManager not available', false);
+                return;
+            }
+            
+            const users = window.userManager.getAllUsers();
+            const totalUsers = users.length;
+            const activeUser = users.find(u => u.isActive);
+            
+            let totalSearches = 0;
+            let totalCustomDorks = 0;
+            let totalStorageKeys = 0;
+            
+            // Count localStorage keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('dorkmaster')) {
+                    totalStorageKeys++;
+                }
+            }
+            
+            // Sum up user stats
+            users.forEach(user => {
+                const userData = window.userManager.users[user.username];
+                if (userData) {
+                    totalSearches += userData.analytics.totalSearches || 0;
+                    totalCustomDorks += userData.customDorks.length || 0;
+                }
+            });
+            
+            const statsMessage = `
+                <div class="quick-stats">
+                    <h3><i class="fas fa-chart-bar"></i> DorkMaster Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <strong>${totalUsers}</strong>
+                            <span>Total Users</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-search"></i>
+                            <strong>${totalSearches}</strong>
+                            <span>Total Searches</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-bookmark"></i>
+                            <strong>${totalCustomDorks}</strong>
+                            <span>Custom Dorks</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-database"></i>
+                            <strong>${totalStorageKeys}</strong>
+                            <span>Storage Keys</span>
+                        </div>
+                    </div>
+                    <p><strong>Active User:</strong> ${activeUser ? activeUser.displayName : 'None'}</p>
+                    <p><strong>System Status:</strong> <span style="color: #4caf50;">✅ Multi-user system operational</span></p>
+                </div>
+                <style>
+                .quick-stats { text-align: center; }
+                .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin: 1rem 0; }
+                .stat-item { background: rgba(79, 195, 247, 0.1); padding: 1rem; border-radius: 6px; }
+                .stat-item i { display: block; font-size: 1.5rem; color: #4fc3f7; margin-bottom: 0.5rem; }
+                .stat-item strong { display: block; font-size: 1.2rem; color: #4fc3f7; }
+                .stat-item span { font-size: 0.9rem; color: #b0b0b0; }
+                </style>
+            `;
+            
+            showInfo(statsMessage, 'System Statistics');
+            logTest(`Generated stats: ${totalUsers} users, ${totalSearches} searches`);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('User Test Page loaded');
+            
+            // Wait a moment for user manager to initialize
+            setTimeout(() => {
+                refreshUserInfo();
+                logTest('User Test Page initialized');
+            }, 500);
+            
+            // Listen for user changes
+            window.addEventListener('userChanged', function(event) {
+                logTest(`User changed event received: ${event.detail.username}`);
+                setTimeout(() => refreshUserInfo(), 100);
+            });
+        });
+    </script>
+</body>
+</html>

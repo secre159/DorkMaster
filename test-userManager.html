@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserManager Debug Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 2rem; 
+            background: #1e1e2e; 
+            color: #f5f5f5; 
+        }
+        .test-btn { 
+            background: #4fc3f7; 
+            color: #1e1e2e; 
+            border: none; 
+            padding: 1rem 2rem; 
+            margin: 0.5rem; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        .test-btn:hover { 
+            background: #29b6f6; 
+        }
+        #output { 
+            background: #2a2a3e; 
+            padding: 1rem; 
+            margin-top: 1rem; 
+            border-radius: 6px; 
+            font-family: monospace; 
+            white-space: pre-wrap; 
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 UserManager Diagnostic Test</h1>
+    <p>This page tests if the UserManager is loading and working correctly.</p>
+    
+    <div>
+        <button class="test-btn" onclick="testScriptsLoaded()">1. Test Scripts Loaded</button>
+        <button class="test-btn" onclick="testUserManagerExists()">2. Test UserManager Exists</button>
+        <button class="test-btn" onclick="testUserManagerFunctions()">3. Test UserManager Functions</button>
+        <button class="test-btn" onclick="testModalSystem()">4. Test Modal System</button>
+        <button class="test-btn" onclick="testUserProfile()">5. Test User Profile</button>
+        <button class="test-btn" onclick="clearOutput()">Clear Output</button>
+    </div>
+    
+    <div id="output">Click a test button to start diagnostics...</div>
+
+    <!-- Load Scripts in Same Order as Main Page -->
+    <script src="config.js"></script>
+    <script src="js/modal-utils.js"></script>
+    <script src="js/user-manager.js"></script>
+    <script src="js/auth-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+
+    <script>
+        function log(message) {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            output.textContent += `[${timestamp}] ${message}\n`;
+            console.log(message);
+        }
+
+        function clearOutput() {
+            document.getElementById('output').textContent = 'Output cleared...\n';
+        }
+
+        function testScriptsLoaded() {
+            log('🧪 Testing script loading...');
+            
+            const scripts = [
+                'window.API_CONFIG',
+                'window.ModalUtils', 
+                'window.userManager',
+                'window.authManager',
+                'window.dorkMaster',
+                'window.advancedFeatures'
+            ];
+            
+            scripts.forEach(script => {
+                try {
+                    const obj = eval(script);
+                    if (obj) {
+                        log(`✅ ${script}: LOADED`);
+                    } else {
+                        log(`❌ ${script}: NOT LOADED`);
+                    }
+                } catch (error) {
+                    log(`❌ ${script}: ERROR - ${error.message}`);
+                }
+            });
+        }
+
+        function testUserManagerExists() {
+            log('🧪 Testing UserManager existence...');
+            
+            if (window.userManager) {
+                log('✅ window.userManager exists');
+                log(`✅ Current user: ${window.userManager.currentUser}`);
+                log(`✅ Users count: ${Object.keys(window.userManager.users).length}`);
+                
+                // Test key methods exist
+                const methods = ['showUserProfile', 'showUserSwitcher', 'showAuthControls', 'getCurrentUserData'];
+                methods.forEach(method => {
+                    if (typeof window.userManager[method] === 'function') {
+                        log(`✅ Method ${method}: EXISTS`);
+                    } else {
+                        log(`❌ Method ${method}: MISSING`);
+                    }
+                });
+            } else {
+                log('❌ window.userManager does NOT exist!');
+            }
+        }
+
+        function testUserManagerFunctions() {
+            log('🧪 Testing UserManager functions...');
+            
+            if (!window.userManager) {
+                log('❌ UserManager not available');
+                return;
+            }
+            
+            try {
+                const userData = window.userManager.getCurrentUserData();
+                if (userData) {
+                    log('✅ getCurrentUserData() works');
+                    log(`✅ User data: ${JSON.stringify(userData, null, 2)}`);
+                } else {
+                    log('❌ getCurrentUserData() returned null');
+                }
+            } catch (error) {
+                log(`❌ getCurrentUserData() error: ${error.message}`);
+            }
+            
+            try {
+                const users = window.userManager.getAllUsers();
+                log(`✅ getAllUsers() returned ${users.length} users`);
+            } catch (error) {
+                log(`❌ getAllUsers() error: ${error.message}`);
+            }
+        }
+
+        function testModalSystem() {
+            log('🧪 Testing modal system...');
+            
+            if (window.ModalUtils) {
+                log('✅ ModalUtils exists');
+                
+                try {
+                    // Test if showInfo function exists
+                    if (typeof showInfo === 'function') {
+                        log('✅ showInfo function exists');
+                        showInfo('This is a test modal!', 'Test Modal');
+                        log('✅ Test modal displayed');
+                    } else {
+                        log('❌ showInfo function missing');
+                    }
+                } catch (error) {
+                    log(`❌ Modal system error: ${error.message}`);
+                }
+            } else {
+                log('❌ ModalUtils not loaded');
+            }
+        }
+
+        function testUserProfile() {
+            log('🧪 Testing user profile function...');
+            
+            if (window.userManager && typeof window.userManager.showUserProfile === 'function') {
+                try {
+                    window.userManager.showUserProfile();
+                    log('✅ showUserProfile() executed successfully');
+                } catch (error) {
+                    log(`❌ showUserProfile() error: ${error.message}`);
+                }
+            } else {
+                log('❌ showUserProfile function not available');
+            }
+        }
+
+        // Auto-run initial test after page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                log('🚀 Page loaded, starting automatic diagnostics...');
+                testScriptsLoaded();
+                testUserManagerExists();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

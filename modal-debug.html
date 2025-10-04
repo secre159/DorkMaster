@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Debug Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { padding: 2rem; background: #1e1e2e; color: #f5f5f5; font-family: Arial, sans-serif; }
+        .debug-section { background: #2a2a3e; padding: 1rem; margin: 1rem 0; border-radius: 6px; }
+        .status-ok { color: #4fc3f7; }
+        .status-error { color: #ff6b6b; }
+        .test-btn { background: #4fc3f7; color: #1e1e2e; border: none; padding: 1rem; margin: 0.5rem; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🐛 Modal Debug Test</h1>
+    
+    <div class="debug-section">
+        <h3>Script Loading Test</h3>
+        <p id="script-status">Testing script load...</p>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Class Definition Test</h3>
+        <p id="class-status">Testing class definition...</p>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Instance Creation Test</h3>
+        <p id="instance-status">Testing instance creation...</p>
+        <button class="test-btn" onclick="testManualInit()">Manual Init</button>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Console Logs</h3>
+        <div id="console-logs" style="background: #1a1a2e; padding: 1rem; font-family: monospace; font-size: 0.9rem; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <script>
+        // Capture console logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const logContainer = document.getElementById('console-logs');
+        
+        function addLogToPage(type, message) {
+            const logDiv = document.createElement('div');
+            logDiv.style.color = type === 'error' ? '#ff6b6b' : '#4fc3f7';
+            logDiv.textContent = `[${type.toUpperCase()}] ${message}`;
+            logContainer.appendChild(logDiv);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLogToPage('log', args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLogToPage('error', args.join(' '));
+        };
+        
+        // Test script loading
+        document.getElementById('script-status').innerHTML = 'Script loaded successfully! 🎉';
+        console.log('Debug script loaded');
+    </script>
+    
+    <!-- Load the modal utils script -->
+    <script src="js/modal-utils.js?v=7"></script>
+    
+    <script>
+        // Run tests after modal-utils should have loaded
+        setTimeout(() => {
+            // Test class definition
+            const classStatus = document.getElementById('class-status');
+            if (typeof ModalUtils !== 'undefined') {
+                classStatus.innerHTML = '<span class="status-ok">✅ ModalUtils class EXISTS</span>';
+                console.log('ModalUtils class found:', ModalUtils);
+            } else {
+                classStatus.innerHTML = '<span class="status-error">❌ ModalUtils class MISSING</span>';
+                console.error('ModalUtils class not defined');
+            }
+            
+            // Test instance
+            const instanceStatus = document.getElementById('instance-status');
+            if (window.modalUtils) {
+                instanceStatus.innerHTML = '<span class="status-ok">✅ modalUtils instance EXISTS</span>';
+                console.log('modalUtils instance found:', window.modalUtils);
+            } else {
+                instanceStatus.innerHTML = '<span class="status-error">❌ modalUtils instance MISSING</span>';
+                console.error('modalUtils instance not found');
+            }
+            
+            // Test convenience functions
+            if (typeof showInfo === 'function') {
+                console.log('✅ showInfo function exists');
+            } else {
+                console.error('❌ showInfo function missing');
+            }
+            
+        }, 100);
+        
+        function testManualInit() {
+            console.log('🔧 Testing manual initialization...');
+            
+            if (typeof ModalUtils !== 'undefined') {
+                try {
+                    console.log('Creating new ModalUtils instance...');
+                    const testInstance = new ModalUtils();
+                    console.log('✅ Manual ModalUtils creation successful:', testInstance);
+                    
+                    // Test a modal
+                    testInstance.alert('Manual initialization test!', 'Success');
+                } catch (error) {
+                    console.error('❌ Manual ModalUtils creation failed:', error);
+                }
+            } else {
+                console.error('❌ Cannot create instance - ModalUtils class not available');
+            }
+        }
+    </script>
+</body>
+</html>

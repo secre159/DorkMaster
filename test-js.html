@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Test</title>
+</head>
+<body>
+    <h1>JavaScript Test</h1>
+    <div id="test-output"></div>
+    
+    <script>
+        console.log('🧪 Testing basic JavaScript execution...');
+        document.getElementById('test-output').innerHTML = '✅ Basic JavaScript works!';
+        
+        // Test config.js loading
+        setTimeout(() => {
+            if (window.API_CONFIG) {
+                console.log('✅ config.js loaded:', window.API_CONFIG);
+            } else {
+                console.error('❌ config.js not loaded');
+            }
+        }, 100);
+    </script>
+    
+    <script src="config.js"></script>
+    <script>
+        setTimeout(() => {
+            if (window.API_CONFIG) {
+                document.getElementById('test-output').innerHTML += '<br>✅ config.js loaded successfully!';
+                console.log('Config loaded:', window.API_CONFIG);
+            } else {
+                document.getElementById('test-output').innerHTML += '<br>❌ config.js failed to load';
+            }
+        }, 200);
+    </script>
+    
+    <!-- Test app.js loading -->
+    <script>
+        console.log('📝 About to load app.js...');
+    </script>
+    <script src="js/app.js"></script>
+    <script>
+        setTimeout(() => {
+            if (window.dorkMaster) {
+                document.getElementById('test-output').innerHTML += '<br>✅ app.js loaded successfully!';
+                console.log('DorkMaster initialized:', window.dorkMaster);
+            } else {
+                document.getElementById('test-output').innerHTML += '<br>❌ app.js failed to load or DorkMaster not initialized';
+            }
+        }, 300);
+    </script>
+</body>
+</html>

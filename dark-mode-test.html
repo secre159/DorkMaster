@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DorkMaster - Dark Mode Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-moon"></i> Dark Mode Test</h1>
+            <p>Test the dark/light mode toggle functionality</p>
+        </header>
+
+        <nav class="feature-toolbar">
+            <div class="toolbar-section">
+                <h4>Theme Control</h4>
+                <button class="toolbar-btn" id="toggle-dark-mode">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-form">
+                    <h2><i class="fas fa-eye"></i> Theme Test</h2>
+                    <p>Click the dark mode button above to toggle between dark and light themes.</p>
+                    
+                    <div class="input-group">
+                        <input type="text" placeholder="Test input field styling..." class="search-input">
+                        <button class="search-button">
+                            <i class="fas fa-search"></i> Test Button
+                        </button>
+                    </div>
+
+                    <div class="dork-templates">
+                        <h3><i class="fas fa-bookmark"></i> Sample Templates</h3>
+                        <div class="template-grid">
+                            <button class="template-btn" data-risk="low">Low Risk Template</button>
+                            <button class="template-btn" data-risk="medium">Medium Risk Template</button>
+                            <button class="template-btn" data-risk="high">High Risk Template</button>
+                            <button class="template-btn" data-risk="critical">Critical Risk Template</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="advanced-options">
+                    <button id="toggle-advanced" class="advanced-toggle">
+                        <i class="fas fa-cog"></i> Advanced Options
+                    </button>
+                    <div id="advanced-panel" class="advanced-panel">
+                        <div class="options-section">
+                            <h4><i class="fas fa-sliders-h"></i> Sample Options</h4>
+                            <div class="options-grid">
+                                <div class="option-group">
+                                    <label for="test-select">Test Select:</label>
+                                    <select id="test-select">
+                                        <option>Option 1</option>
+                                        <option>Option 2</option>
+                                        <option>Option 3</option>
+                                    </select>
+                                </div>
+                                <div class="option-group">
+                                    <label for="test-input">Test Input:</label>
+                                    <input type="text" id="test-input" class="text-input" placeholder="Type here...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results-section" class="results-section">
+                <div class="results-header">
+                    <h2><i class="fas fa-list"></i> Sample Results</h2>
+                </div>
+                <div class="results-container">
+                    <div class="result-item">
+                        <div class="result-title">
+                            <a href="#">Sample Result Title</a>
+                        </div>
+                        <div class="result-url">https://example.com/sample-result</div>
+                        <div class="result-description">
+                            This is a sample result description to demonstrate the styling changes between dark and light modes.
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-title">
+                            <a href="#">Another Sample Result</a>
+                        </div>
+                        <div class="result-url">https://example.com/another-result</div>
+                        <div class="result-description">
+                            Another sample result with different content to show theme variations.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">← Back to Main Site</a>
+                <a href="modal-test.html">Modal Test Page</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="config.js"></script>
+    <script src="js/modal-utils.js"></script>
+    <script src="js/user-manager.js"></script>
+    <script src="js/auth-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+
+    <script>
+        // Test script to verify dark mode functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dark Mode Test Page loaded');
+            
+            // Test the toggle manually if advanced features aren't loaded yet
+            const toggleBtn = document.getElementById('toggle-dark-mode');
+            if (toggleBtn && !window.advancedFeatures) {
+                console.log('Advanced features not yet loaded, setting up manual toggle for testing');
+                
+                toggleBtn.addEventListener('click', function() {
+                    document.body.classList.toggle('light-mode');
+                    const isLightMode = document.body.classList.contains('light-mode');
+                    
+                    toggleBtn.innerHTML = isLightMode 
+                        ? '<i class="fas fa-sun"></i> Light Mode' 
+                        : '<i class="fas fa-moon"></i> Dark Mode';
+                    
+                    console.log('Theme toggled to:', isLightMode ? 'light' : 'dark');
+                });
+            }
+
+            // Test advanced panel toggle
+            const advancedToggle = document.getElementById('toggle-advanced');
+            const advancedPanel = document.getElementById('advanced-panel');
+            
+            if (advancedToggle && advancedPanel) {
+                advancedToggle.addEventListener('click', function() {
+                    advancedPanel.classList.toggle('hidden');
+                });
+            }
+
+            // Show results section by default for theme testing
+            const resultsSection = document.getElementById('results-section');
+            if (resultsSection) {
+                resultsSection.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

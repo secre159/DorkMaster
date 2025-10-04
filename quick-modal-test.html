@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Modal Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { padding: 2rem; background: #1e1e2e; color: #f5f5f5; }
+        .test-btn { 
+            background: #4fc3f7; color: #1e1e2e; border: none; padding: 1rem 2rem; 
+            margin: 0.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; 
+        }
+        #debug { background: #2a2a3e; padding: 1rem; margin-top: 1rem; border-radius: 6px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Quick Modal Test</h1>
+    
+    <button class="test-btn" onclick="testModalDirectly()">Test Modal Directly</button>
+    <button class="test-btn" onclick="testShowInfo()">Test showInfo()</button>
+    <button class="test-btn" onclick="manualInitModal()">Manual Init Modal</button>
+    <button class="test-btn" onclick="checkModalHTML()">Check Modal HTML</button>
+    <button class="test-btn" onclick="testUserProfile()">Test User Profile</button>
+    
+    <div id="debug">Debug output will appear here...</div>
+
+    <script src="js/modal-utils.js"></script>
+    <script src="js/user-manager.js"></script>
+    
+    <script>
+        function log(msg) {
+            const debug = document.getElementById('debug');
+            debug.innerHTML += '<br>' + msg;
+            console.log(msg);
+        }
+        
+        function testModalDirectly() {
+            log('🧪 Testing modal directly...');
+            
+            if (window.modalUtils) {
+                log('✅ modalUtils exists');
+                try {
+                    window.modalUtils.alert('Direct modal test!', 'Test Title');
+                    log('✅ Direct modal call successful');
+                } catch (error) {
+                    log('❌ Direct modal error: ' + error.message);
+                }
+            } else {
+                log('❌ modalUtils not found');
+            }
+        }
+        
+        function testShowInfo() {
+            log('🧪 Testing showInfo function...');
+            
+            if (typeof showInfo === 'function') {
+                log('✅ showInfo function exists');
+                try {
+                    showInfo('Test message from showInfo!', 'ShowInfo Test');
+                    log('✅ showInfo call successful');
+                } catch (error) {
+                    log('❌ showInfo error: ' + error.message);
+                }
+            } else {
+                log('❌ showInfo function not found');
+            }
+        }
+        
+        function manualInitModal() {
+            log('🧪 Manual modal initialization...');
+            
+            try {
+                // Force re-initialization
+                if (window.initializeModalUtils) {
+                    window.initializeModalUtils();
+                    log('✅ Manual initialization called');
+                } else {
+                    // Create new instance
+                    if (window.ModalUtils) {
+                        window.modalUtils = new ModalUtils();
+                        log('✅ New ModalUtils instance created');
+                    } else {
+                        log('❌ ModalUtils class not available');
+                    }
+                }
+            } catch (error) {
+                log('❌ Manual init error: ' + error.message);
+            }
+        }
+        
+        function checkModalHTML() {
+            log('🧪 Checking modal HTML...');
+            
+            const modal = document.getElementById('utility-modal');
+            if (modal) {
+                log('✅ Modal HTML exists in DOM');
+                log('Modal classes: ' + modal.className);
+                log('Modal style display: ' + modal.style.display);
+            } else {
+                log('❌ Modal HTML not found in DOM');
+            }
+        }
+        
+        function testUserProfile() {
+            log('🧪 Testing user profile function...');
+            
+            if (window.userManager && window.userManager.showUserProfile) {
+                try {
+                    window.userManager.showUserProfile();
+                    log('✅ User profile function called');
+                } catch (error) {
+                    log('❌ User profile error: ' + error.message);
+                }
+            } else {
+                log('❌ userManager or showUserProfile not available');
+            }
+        }
+        
+        // Auto-run some tests
+        setTimeout(() => {
+            log('🚀 Auto-testing...');
+            log('ModalUtils class: ' + (window.ModalUtils ? 'EXISTS' : 'MISSING'));
+            log('modalUtils instance: ' + (window.modalUtils ? 'EXISTS' : 'MISSING'));
+            log('showInfo function: ' + (typeof showInfo === 'function' ? 'EXISTS' : 'MISSING'));
+        }, 1000);
+    </script>
+</body>
+</html>

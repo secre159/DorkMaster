@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DorkMaster Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-btn {
+            background: #4fc3f7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .test-btn:hover {
+            background: #29b6f6;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: rgba(76, 175, 80, 0.2); border: 1px solid #4caf50; }
+        .error { background: rgba(244, 67, 54, 0.2); border: 1px solid #f44336; }
+        .warning { background: rgba(255, 152, 0, 0.2); border: 1px solid #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>🔧 DorkMaster Debug Page</h1>
+    
+    <div class="test-section">
+        <h2>Script Loading Test</h2>
+        <div id="script-status"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Element Existence Test</h2>
+        <button class="test-btn" onclick="testElements()">Test Elements</button>
+        <div id="element-status"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Button Click Test</h2>
+        <button class="test-btn" onclick="testBasicButton()">Test Basic Button</button>
+        <button class="test-btn template-btn" data-dork="test query">Test Template Button</button>
+        <div id="click-status"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Advanced Features Test</h2>
+        <button class="test-btn" onclick="testAdvancedFeatures()">Test Advanced Features</button>
+        <div id="advanced-status"></div>
+    </div>
+
+    <script>
+        // Test script loading
+        function testScriptLoading() {
+            const status = document.getElementById('script-status');
+            let html = '';
+            
+            if (typeof window.API_CONFIG !== 'undefined') {
+                html += '<div class="status success">✅ config.js loaded</div>';
+            } else {
+                html += '<div class="status warning">⚠️ config.js not loaded</div>';
+            }
+            
+            if (typeof window.dorkMaster !== 'undefined') {
+                html += '<div class="status success">✅ app.js loaded and DorkMaster initialized</div>';
+            } else {
+                html += '<div class="status error">❌ app.js not loaded or DorkMaster not initialized</div>';
+            }
+            
+            if (typeof window.advancedFeatures !== 'undefined') {
+                html += '<div class="status success">✅ advanced-features.js loaded</div>';
+            } else {
+                html += '<div class="status error">❌ advanced-features.js not loaded</div>';
+            }
+            
+            status.innerHTML = html;
+        }
+        
+        function testElements() {
+            const elements = [
+                'show-dork-builder',
+                'show-batch-search',
+                'show-search-history',
+                'show-analytics',
+                'show-api-settings',
+                'toggle-dark-mode',
+                'dork-query',
+                'search-btn'
+            ];
+            
+            let html = '';
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    html += `<div class="status success">✅ Element '${id}' found</div>`;
+                } else {
+                    html += `<div class="status error">❌ Element '${id}' not found</div>`;
+                }
+            });
+            
+            document.getElementById('element-status').innerHTML = html;
+        }
+        
+        function testBasicButton() {
+            document.getElementById('click-status').innerHTML = 
+                '<div class="status success">✅ Basic button click works!</div>';
+        }
+        
+        function testAdvancedFeatures() {
+            const status = document.getElementById('advanced-status');
+            let html = '';
+            
+            if (window.advancedFeatures) {
+                try {
+                    // Test if methods exist
+                    const methods = ['showDorkBuilder', 'showBatchSearch', 'showSearchHistory', 'showAnalytics'];
+                    methods.forEach(method => {
+                        if (typeof window.advancedFeatures[method] === 'function') {
+                            html += `<div class="status success">✅ Method '${method}' exists</div>`;
+                        } else {
+                            html += `<div class="status error">❌ Method '${method}' missing</div>`;
+                        }
+                    });
+                } catch (error) {
+                    html += `<div class="status error">❌ Error testing advanced features: ${error.message}</div>`;
+                }
+            } else {
+                html += '<div class="status error">❌ Advanced features not initialized</div>';
+            }
+            
+            status.innerHTML = html;
+        }
+        
+        // Initialize tests when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🔧 Debug page loaded');
+            setTimeout(() => {
+                testScriptLoading();
+            }, 500);
+        });
+        
+        // Test template button click
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('template-btn')) {
+                document.getElementById('click-status').innerHTML = 
+                    '<div class="status success">✅ Template button click detected!</div>';
+            }
+        });
+    </script>
+    
+    <!-- Load the same scripts as main page -->
+    <script src="config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced-features.js"></script>
+</body>
+</html>
