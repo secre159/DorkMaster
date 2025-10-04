@@ -395,12 +395,12 @@ class UserManager {
     // Toggle dark mode
     toggleDarkMode() {
         const body = document.body;
-        const isDark = body.classList.toggle('light-mode');
+        const isLightMode = body.classList.toggle('light-mode');
         
-        // Save preference
+        // Save preference (darkMode = true means dark theme, false means light)
         const userData = this.getCurrentUserData();
         if (userData) {
-            userData.settings.darkMode = !isDark;
+            userData.settings.darkMode = !isLightMode; // If light mode is active, darkMode setting is false
             this.updateCurrentUserData(userData);
             this.saveUsers();
         }
@@ -409,8 +409,8 @@ class UserManager {
         const btn = document.getElementById('toggle-dark-mode');
         if (btn) {
             const icon = btn.querySelector('i');
-            const text = isDark ? 'Dark Mode' : 'Light Mode';
-            const iconClass = isDark ? 'fa-moon' : 'fa-sun';
+            const text = isLightMode ? 'Dark Mode' : 'Light Mode';
+            const iconClass = isLightMode ? 'fa-moon' : 'fa-sun';
             
             if (icon) {
                 icon.className = `fas ${iconClass}`;
@@ -418,7 +418,7 @@ class UserManager {
             btn.innerHTML = `<i class="fas ${iconClass}"></i> ${text}`;
         }
         
-        console.log(`🎨 Switched to ${isDark ? 'light' : 'dark'} mode`);
+        console.log(`🎨 Switched to ${isLightMode ? 'light' : 'dark'} mode`);
     }
     
     // Load dark mode settings
@@ -426,14 +426,26 @@ class UserManager {
         const userData = this.getCurrentUserData();
         if (userData && userData.settings) {
             const isDarkMode = userData.settings.darkMode;
-            if (!isDarkMode) {
+            const btn = document.getElementById('toggle-dark-mode');
+            
+            if (isDarkMode === false) {
+                // User prefers light mode
                 document.body.classList.add('light-mode');
-                
-                // Update button
-                const btn = document.getElementById('toggle-dark-mode');
                 if (btn) {
                     btn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
                 }
+            } else {
+                // User prefers dark mode (default)
+                document.body.classList.remove('light-mode');
+                if (btn) {
+                    btn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                }
+            }
+        } else {
+            // Default to dark mode if no preference saved
+            const btn = document.getElementById('toggle-dark-mode');
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
             }
         }
     }
